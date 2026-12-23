@@ -1,23 +1,36 @@
-Bunny-Hub/
-│
-├── Main.lua
-├── Config.lua
-├── README.md
-│
-└── Modules/
-    ├── UI.lua
-    ├── Home.lua
-    ├── Farm.lua
-    ├── Sea.lua
-    ├── Race.lua
-    ├── Islands.lua
-    ├── Quests.lua
-    ├── FruitRaid.lua
-    ├── Fishing.lua
-    ├── PlayerHunting.lua
-    ├── Teleport.lua
-    ├── Visual.lua
-    ├── Shop.lua
-    ├── Misc.lua
-    ├── Status.lua
-    └── Settings.lua
+--========================================
+-- BUNNY HUB | BLOX FRUITS
+-- Version 1.1
+--========================================
+
+local Players = game:GetService("Players")
+
+local Player = Players.LocalPlayer
+
+local Root = script.Parent
+local Modules = Root:WaitForChild("Modules")
+
+local Config = require(Root:WaitForChild("Config"))
+local Pages = require(Modules:WaitForChild("Pages"))
+local UI = require(Modules:WaitForChild("UI"))
+
+-- Prevent duplicate interface
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+local Existing = PlayerGui:FindFirstChild("BunnyHub")
+
+if Existing then
+    Existing:Destroy()
+end
+
+-- Load interface
+local Success, Result = pcall(function()
+    return UI.Create(Config, Pages)
+end)
+
+if Success then
+    print("🐰 Bunny Hub loaded successfully!")
+    print("Version: " .. Config.Version)
+else
+    warn("Bunny Hub loading error: " .. tostring(Result))
+end
