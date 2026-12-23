@@ -43,4 +43,4 @@ panels. It does not implement game exploits,
 automatic player attacks or game bypasses.
 
 ## Version
-Bunny Hub v1.1
+Bunny Hub v2.2
